@@ -1,6 +1,6 @@
 # `TaggedVariant`
 
-`io.github.tlaplus.hardening.gen.engine` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/1397e7b533b2a521ed26d8d6ad957519716682dc/src/main/java/io/github/tlaplus/hardening/gen/engine/IrType.java#L179) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.engine` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/c0b8b53354ef50cf088839e6829a424451845e76/src/main/java/io/github/tlaplus/hardening/gen/engine/IrType.java#L179) · module [gen](../modules/gen.md)
 
 A variant type with one of its tags selected, such as the tag whose payload a read extracts.
 

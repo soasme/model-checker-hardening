@@ -1,10 +1,10 @@
 # `GenericInvocation`
 
-`io.github.tlaplus.hardening.workflow.generic` · record · model · [source](https://github.com/tlaplus/model-checker-hardening/blob/1397e7b533b2a521ed26d8d6ad957519716682dc/src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericInvocation.java#L24) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.generic` · record · model · [source](https://github.com/tlaplus/model-checker-hardening/blob/c0b8b53354ef50cf088839e6829a424451845e76/src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericInvocation.java#L27) · module [workflow](../modules/workflow.md)
 
 The files and the command line of one generic checker invocation in its working directory (ADR 0033 §3, §4).
 
-**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/1397e7b533b2a521ed26d8d6ad957519716682dc/docs/decisions/0033-generic-checker.md)
+**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/c0b8b53354ef50cf088839e6829a424451845e76/docs/decisions/0033-generic-checker.md)
 
 ```mermaid
 classDiagram
@@ -14,23 +14,18 @@ classDiagram
   class CheckRequest {
     <<record>>
   }
-  class GenericCheckerConfig {
-    <<config>>
-  }
   class GenericPlaceholder {
     <<enum>>
   }
   GenericInvocation --> CheckRequest : has
-  GenericInvocation ..> GenericCheckerConfig : uses
   GenericInvocation ..> GenericPlaceholder : uses
 ```
 
-The diagram draws 3 of 7 relations; the table lists them all.
+The diagram draws 2 of 6 relations; the table lists them all.
 
 | Direction | Relation | Type | Summary |
 |---|---|---|---|
 | → | has | [CheckRequest](io.github.tlaplus.hardening.workflow.worker.CheckRequest.md) | What a checker is asked about one assembled module. |
-| → | uses | [GenericCheckerConfig](io.github.tlaplus.hardening.config.GenericCheckerConfig.md) | The `[generic]` table (ADR 0033 §1): a model checker that claims compatibility with TLC or Apalache, run as a native process for each input. |
 | → | uses | [GenericPlaceholder](io.github.tlaplus.hardening.config.GenericPlaceholder.md) | A placeholder in `[generic] arguments` (ADR 0033 §3), written `{name}`. |
 | → | depends | [ApalacheArguments](io.github.tlaplus.hardening.workflow.apalache.ApalacheArguments.md) | The Apalache command line for one checked module. |
 | → | depends | [FuzzInputModule](io.github.tlaplus.hardening.workflow.spec.FuzzInputModule.md) | Assembles the module checked by the parser and model-checker stages. |

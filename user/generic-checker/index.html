@@ -529,6 +529,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#5-warpspec-cpu-and-nvidia-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. WarpSpec CPU and NVIDIA GPU
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. WarpSpec CPU and NVIDIA GPU">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#companion-files-and-configuration-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Companion files and configuration lines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prepare-and-run-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prepare and run phases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cache-directories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cache directories
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -695,7 +745,7 @@
   <span class="md-ellipsis">
     
   
-    Actions and temporal properties
+    Safety, liveness and fairness
   
 
     
@@ -780,6 +830,34 @@
     
   
     Recursive operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bags overrides
   
 
     
@@ -1351,6 +1429,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#5-warpspec-cpu-and-nvidia-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. WarpSpec CPU and NVIDIA GPU
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. WarpSpec CPU and NVIDIA GPU">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#companion-files-and-configuration-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Companion files and configuration lines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prepare-and-run-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prepare and run phases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cache-directories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cache directories
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1382,7 +1510,7 @@ Apalache. FuzzTLA compares its verdicts with those of the other checkers in the 
 The checker is called <code>generic</code> in the checker list and the corpus, and it is described
 by the <code>[generic]</code> table of <code>config.toml</code>.</p>
 <h2 id="1-building-a-checker">1. Building a checker<a class="headerlink" href="#1-building-a-checker" title="Permanent link">&para;</a></h2>
-<p>The repository builds two checkers at pinned revisions:</p>
+<p>The repository builds seven checkers at pinned revisions:</p>
 <table>
 <thead>
 <tr>
@@ -1405,13 +1533,54 @@ by the <code>[generic]</code> table of <code>config.toml</code>.</p>
 <td><code>TLA_RS_REV</code></td>
 <td>cargo</td>
 </tr>
+<tr>
+<td><a href="https://github.com/praveenperera/warpspec">WarpSpec</a>, in Rust</td>
+<td><code>make warpspec-build</code></td>
+<td><code>WARPSPEC_REV</code></td>
+<td>cargo and a C compiler</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mattzcarey/everystate">everystate</a>, in Rust</td>
+<td><code>make everystate-build</code></td>
+<td><code>EVERYSTATE_REV</code></td>
+<td>cargo</td>
+</tr>
+<tr>
+<td><a href="https://github.com/tlaplus-x/tlx">tlx</a>, in Rust</td>
+<td><code>make tlx-build</code></td>
+<td><code>TLX_REV</code></td>
+<td>cargo and a C compiler</td>
+</tr>
+<tr>
+<td><a href="https://github.com/voiys/tiger-tla">ttla</a>, in Zig</td>
+<td><code>make ttla-build</code></td>
+<td><code>TTLA_REV</code></td>
+<td>Zig 0.16.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/miolini/irontla">IronTLA</a>, in LLVM IR</td>
+<td><code>make irontla-build</code></td>
+<td><code>IRONTLA_REV</code></td>
+<td>LLVM 18 or later with lld</td>
+</tr>
 </tbody>
 </table>
-<p>Each binary is staged as <code>target/checkers/&lt;checker&gt;-&lt;rev12&gt;</code>. To build another
-revision, pass the variable, as in <code>make manyan-build MANYAN_REV=&lt;sha-or-tag&gt;</code>.</p>
+<p>Each checker is staged in <code>target/checkers/&lt;checker&gt;/</code>: the executable <code>&lt;checker&gt;</code> and a
+<code>VERSION</code> file with the tag at the revision, if there is one, and the full commit. The path
+carries no revision, so the presets in <code>generic/</code> stay valid when a pin moves, and a bump
+edits only the revision variable. To build another revision, pass the variable, as in
+<code>make manyan-build MANYAN_REV=&lt;sha-or-tag&gt;</code>. That build replaces the staged copy; a corpus
+keeps its own.</p>
+<p>IronTLA has no aarch64 Linux target: <code>make irontla-build</code> builds its static x86-64 ELF on
+any host, which needs AVX2 to run. The ELF calls no libc, so on an arm64 Linux host it runs
+under Rosetta or <code>qemu-x86_64</code> without an x86-64 sysroot. Set <code>IRONTLA_LLVM_BIN</code> to the
+directory of <code>llvm-link</code>, <code>opt</code>, <code>llc</code> and <code>ld.lld</code> if they are not in <code>/usr/bin</code>.</p>
+<p>The <code>Generic checkers</code> workflow (<code>.github/workflows/generic-checkers.yml</code>) builds every
+checker at its pinned revision, one per job, and runs <code>init --generic</code> on every preset of
+section 2. It runs on changes to the <code>Makefile</code> or <code>generic/</code>, and weekly. A new checker
+gets an entry in its matrix.</p>
 <h2 id="2-initializing-a-corpus">2. Initializing a corpus<a class="headerlink" href="#2-initializing-a-corpus" title="Permanent link">&para;</a></h2>
-<p>A file with a <code>[generic]</code> table describes the checker. The repository ships two, for
-Manyan:</p>
+<p>A file with a <code>[generic]</code> table describes the checker. The repository ships these:</p>
 <table>
 <thead>
 <tr>
@@ -1432,30 +1601,64 @@ Manyan:</p>
 <td><code>generic/tla-rs.toml</code></td>
 <td>tla-rs with TLC, by exit status alone</td>
 </tr>
+<tr>
+<td><code>generic/warpspec.toml</code></td>
+<td>WarpSpec CPU with TLC</td>
+</tr>
+<tr>
+<td><code>generic/warpspec-gpu.toml</code></td>
+<td>WarpSpec NVIDIA GPU with TLC, state invariants only</td>
+</tr>
+<tr>
+<td><code>generic/everystate.toml</code></td>
+<td>everystate with TLC</td>
+</tr>
+<tr>
+<td><code>generic/tlx.toml</code></td>
+<td>tlx with TLC, in <code>-tlc</code> mode with one worker</td>
+</tr>
+<tr>
+<td><code>generic/ttla.toml</code></td>
+<td>ttla with TLC</td>
+</tr>
+<tr>
+<td><code>generic/irontla.toml</code></td>
+<td>IronTLA with TLC, in its interpreter</td>
+</tr>
 </tbody>
 </table>
 <p>Name one at <code>init</code>:</p>
 <div class="highlight"><pre><span></span><code>./bin/fuzztla<span class="w"> </span>init<span class="w"> </span>--how<span class="o">=</span>pbt<span class="w"> </span>--corpus<span class="w"> </span>corpus-manyan<span class="w"> </span>--generic<span class="w"> </span>generic/manyan.toml
 </code></pre></div>
-<p><code>init</code> copies the executable into the corpus's <code>tools/</code> directory, like the checker
-JARs, and writes the table into <code>config.toml</code> with the copied path. Without
+<p>For tlx, run <code>make tlx-build</code> and use <code>--generic generic/tlx.toml</code>. The preset enables
+<code>-tlc</code> so automatic reductions do not change the state counts compared with TLC,
+keeps the default compiled execution tier, and supports temporal properties, fairness,
+and the bundled Apalache and Variants modules. A C compiler builds generated native
+code at runtime; without one, the default build can use its JIT.
+After initialization, set <code>[workflow] checkers = ["tlc", "generic"]</code> in the corpus's
+<code>config.toml</code>.</p>
+<p><code>init</code> copies the executable and its <code>VERSION</code> into the corpus's <code>tools/</code> directory, like
+the checker JARs, and writes the table into <code>config.toml</code> with the copied paths. Findings
+take the checker's revision from <code>tools/VERSION</code>. Without
 <code>--generic</code>, <code>config.toml</code> shows the table commented out. <code>generic/manyan.toml</code> reads:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[generic]</span>
 <span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Manyan"</span>
 <span class="n">compatibility</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tlc"</span>
-<span class="n">executable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"../target/checkers/manyan-5522fa6b11b9"</span>
+<span class="n">executable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"../target/checkers/manyan/manyan"</span>
+<span class="n">files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"../target/checkers/manyan/VERSION"</span><span class="p">]</span>
 <span class="n">arguments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"-workers"</span><span class="p">,</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"-deadlock"</span><span class="p">,</span><span class="w"> </span><span class="s2">"-config"</span><span class="p">,</span><span class="w"> </span><span class="s2">"{config}"</span><span class="p">,</span><span class="w"> </span><span class="s2">"{module}"</span><span class="p">]</span>
 </code></pre></div>
 <ul>
 <li><strong>The first four keys go together.</strong> A table that sets only some of them is an error.
-  <code>errors</code>, <code>fairness</code> and <code>apalache</code> are optional.</li>
+  <code>errors</code>, <code>fairness</code>, <code>apalache</code>, <code>properties</code>, <code>files</code>, <code>config_lines</code>,
+  <code>parallelism</code>, <code>prepare</code>, <code>run_workers</code> and <code>cache_dir</code> are optional.</li>
 <li><strong><code>compatibility</code></strong> is <code>tlc</code> or <code>apalache</code>. It decides which configuration file
   FuzzTLA writes and how exit statuses become verdicts.</li>
 <li><strong><code>executable</code></strong> is relative to the file that names it. A corpus with a native tool
   runs only on the platform that built it. <code>init</code> refuses an executable that is
   missing or not executable.</li>
-<li><strong><code>arguments</code></strong> is the command line, one array element per argument. Have the tool
-  use one worker: FuzzTLA runs several invocations in parallel itself.</li>
+<li><strong><code>arguments</code></strong> is the command line, one array element per argument. In process mode, use one tool
+  worker. In thread mode, use <code>{workers}</code> to match the scheduler's CPU reservation.</li>
 <li><strong><code>errors</code></strong> is <code>"exact"</code> when omitted: the exit statuses mean what they mean to the
   compatibility's checker. <code>"nonzero"</code> is for a tool with exit statuses of its own, such
   as tla-rs, which exits 0 or 1. With it, FuzzTLA compares only whether the tool exits 0:
@@ -1483,13 +1686,25 @@ JARs, and writes the table into <code>config.toml</code> with the copied path. W
 
 <span class="k">[workflow.generic]</span>
 <span class="n">timeout_sec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span>
+<span class="n">max_heap_mb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2048</span><span class="w">   </span><span class="c1"># memory limit of each invocation; 0 for none</span>
 <span class="n">workers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w">          </span><span class="c1"># concurrent invocations</span>
 </code></pre></div>
+<p><code>max_heap_mb</code> limits the memory of each invocation of the checker, which runs in a
+systemd user scope with that <code>memory.max</code> and no swap. A checker that exceeds it is
+killed and its result is a crash: <code>Manyan exited with status 137: status 137 is SIGKILL,
+which the memory limit of 2048 MB sends to a process that exceeds it</code>. The scope needs no
+root, only the systemd user manager that every login session on a systemd distribution
+runs. Where none runs, such as on CI runners, in most containers and on macOS,
+<code>fuzztla run</code> stops at startup and says so. Set <code>max_heap_mb = 0</code> there to run the
+checker without a limit, at the risk of an input that exhausts the host's memory
+(<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0033-generic-checker.md">ADR 0033</a> §9).</p>
 <p>Listing <code>generic</code> without a <code>[generic]</code> table is an error, as is listing it in a corpus
 that links a library through <code>INSTANCE</code>.</p>
 <p>FuzzTLA writes the module, the configuration file, and the <code>Apalache</code> and <code>Variants</code>
 modules that every generated module extends into a fresh working directory for each
-invocation, and removes the directory afterwards.</p>
+invocation, and removes the directory afterwards. With a diff-linked library, such as
+<code>libraries/recursion.toml</code>, it also writes the TLA<sup>+</sup> modules of the library's
+<code>classpath</code>, such as <code>RecursionTLC.tla</code>, which TLC reads from its class path.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>In the bounded mode of <code>generic/manyan-symbolic.toml</code>, Manyan rejects most generated
@@ -1543,6 +1758,14 @@ P4). A tool that reads Apalache's JSON IR can use <code>{ir}</code> instead of <
 <td><code>{ir}</code></td>
 <td><code>{dir}/FuzzInput.json</code>, the module as Apalache's JSON IR</td>
 </tr>
+<tr>
+<td><code>{workers}</code></td>
+<td>CPUs reserved per invocation: 1 in process mode, stage workers in thread mode</td>
+</tr>
+<tr>
+<td><code>{cache}</code></td>
+<td>a persistent directory of the invocation's slot, <code>&lt;cache_dir&gt;/slot-&lt;k&gt;</code>; see below</td>
+</tr>
 </tbody>
 </table>
 <p>An unknown placeholder is a configuration error.</p>
@@ -1563,14 +1786,116 @@ empty.</p>
 <p>Expect Manyan to differ from TLC on about one pbt entry in five on parsing alone, for
 example on <code>[A]_FALSE</code> (<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0033-generic-checker.md#probe">ADR 0033</a>, P2).
 Known-defect signatures filter these out of the aggregator's failures.</p>
-<p>tla-rs <code>v0.24.11</code> checks a subset of TLA<sup>+</sup>. <code>generic/tla-rs.toml</code> sets
-<code>apalache = false</code>, because tla-rs cannot parse the bundled <code>Apalache.tla</code>. tla-rs still
-rejects two constructs of generated modules:
-- labels, which <code>[generator] ignore</code> can exclude with <code>label</code>;
-- <code>UNCHANGED (&lt;&lt;x&gt;&gt;)</code> and <code>[]([Next]_(&lt;&lt;x&gt;&gt;))</code>, the printer's forms, although it parses
-  <code>UNCHANGED &lt;&lt;x&gt;&gt;</code> and <code>[][Next]_&lt;&lt;x&gt;&gt;</code>.</p>
-<p>Until the second is resolved, tla-rs reports an error on almost every input.</p>
+<p>tla-rs checks a subset of TLA<sup>+</sup>. <code>generic/tla-rs.toml</code> sets <code>apalache = false</code>,
+because tla-rs cannot parse the bundled <code>Apalache.tla</code>. Since <code>3d9db21cd3fb</code> it parses labels
+and the printer's <code>UNCHANGED (&lt;&lt;x&gt;&gt;)</code> and <code>[]([Next]_(&lt;&lt;x&gt;&gt;))</code>, and a pbt corpus of 1000
+entries agrees with TLC on about four entries in five.</p>
+<p>IronTLA follows TLC's exit statuses and statistics line, so <code>generic/irontla.toml</code> keeps
+<code>errors = "exact"</code> and the state-count agreement. It sets <code>apalache = false</code>, because
+IronTLA rejects the definition <code>__x := __e</code> in the bundled <code>Apalache.tla</code>. It passes
+<code>--no-aot</code> and <code>--no-gpu</code>: by default a search past 4096 states compiles itself with the
+<code>llc</code> on <code>PATH</code>, or silently stays interpreted without one, and a host with a Vulkan GPU may
+move it there, so the code under test would depend on the host. In a pbt corpus of 200
+entries with <code>5b91dac5f619</code>, IronTLA agreed with TLC on 164 entries; 21 of the 28
+deviations were TLC's <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/conformance/constant-false-invariant.md">constant-level <code>FALSE</code> invariant</a>.</p>
 <p>Findings cite the tool's revision, together with the FuzzTLA, TLC and Apalache versions.</p>
+<h2 id="5-warpspec-cpu-and-nvidia-gpu">5. WarpSpec CPU and NVIDIA GPU<a class="headerlink" href="#5-warpspec-cpu-and-nvidia-gpu" title="Permanent link">&para;</a></h2>
+<p><code>make warpspec-build</code> builds <code>warpspec</code> from the pinned <code>WARPSPEC_REV</code>; since v0.3.0 the
+generator, formerly <code>tla-gpu-gen</code>, is built into it. Both presets install the executable
+and <code>VERSION</code> into the corpus, so running it needs no source
+checkout. The CPU preset needs no Rust toolchain at run time: with the default
+<code>--cpu-backend auto</code>, WarpSpec's interpreter answers cold checks, which every corpus entry
+is, and hands a model it cannot check as TLC does to its Cranelift JIT.</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>warpspec-build
+make<span class="w"> </span>package
+./bin/fuzztla<span class="w"> </span>init<span class="w"> </span>--how<span class="o">=</span>pbt<span class="w"> </span>--corpus<span class="w"> </span>corpus-warpspec<span class="w"> </span>--generic<span class="w"> </span>generic/warpspec.toml
+</code></pre></div>
+<p>In the resulting <code>config.toml</code>, select <code>checkers = ["tlc", "generic"]</code> under
+<code>[workflow]</code>. CPU WarpSpec uses the following scheduling:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[workflow.generic]</span>
+<span class="n">workers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="n">max_heap_mb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2048</span>
+<span class="n">timeout_sec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span>
+</code></pre></div>
+<p>The CPU preset selects <code>parallelism = "threads"</code>: <code>workers</code> means threads per input,
+as for TLC. <code>{workers}</code> expands to that count, and each invocation reserves that many
+CPU permits. At most <code>floor(--max-cpus / workers)</code> invocations run concurrently,
+subject to the shared budget. With the default <code>parallelism = "processes"</code>, workers
+instead counts concurrent processes, each reserves one CPU, and <code>{workers}</code> is 1.
+The configured workers must not exceed <code>--max-cpus</code> in either mode.</p>
+<p>Both presets pass <code>--cache-dir {cache}</code>, which gives every concurrent invocation its own
+persistent cache (see <a href="#cache-directories">Cache directories</a>). WarpSpec keeps compiled
+code there and holds the cache's <code>build.lock</code> while it builds a GPU or rustc runner, so with
+one cache concurrent builds would run one at a time; corpus97, with WarpSpec <code>6ba9097</code>,
+which built a runner for every model, spent about 20 of each invocation's 21.6 s waiting for
+the lock. Since v0.3.0 a check trims its cache to 128 MiB when it finishes
+(<code>WARPSPEC_CACHE_MAX</code>), so the slot directories stay bounded. The timeout includes
+generation and compilation. Where no systemd user manager runs, set <code>max_heap_mb = 0</code>, as
+described above.</p>
+<p>For NVIDIA, use <code>generic/warpspec-gpu.toml</code>. It builds the runner and the kernels in a
+prepare phase, <code>check --build-only</code>, and keeps the GPU to one run at a time with
+<code>run_workers = 1</code> (see <a href="#prepare-and-run-phases">Prepare and run phases</a>). Set
+<code>[workflow.generic] workers</code> to the number of builds to run at once, such as the CPUs
+left after TLC.
+Install a compatible NVIDIA driver. WarpSpec emits PTX directly; for a model that direct
+PTX declines, it needs NVRTC, which <code>check --install-nvrtc</code> downloads into the cache. Follow
+the <a href="https://github.com/praveenperera/warpspec/blob/67b6b00dcc2d50fd059a29d8ca277471787706e9/docs/cli.md">pinned upstream instructions</a>.
+The GPU preset has not been run with <code>67b6b00d</code>. The host-memory limit covers the invocation's
+processes, including compilation; it does not limit device memory. WarpSpec's table
+and frontier options control device allocations.</p>
+<p>The GPU preset sets <code>properties = false</code>. Every checker in that corpus receives
+invariant-only inputs: temporal and fairness forms are excluded, maximum fairness is
+zero, and graph properties are disabled. Metamorphic workflows are rejected because
+they check action properties. The generic backend refuses any request requiring a
+temporal or action property. Neither preset uses <code>--skip-liveness</code>.</p>
+<p>Both presets disable unprobed Apalache extensions and append <code>CHECK_DEADLOCK FALSE</code>
+to match FuzzTLA's TLC deadlock policy. CPU checking retains fairness and temporal
+properties within WarpSpec's supported fragment. Unsupported constructs and build
+errors exit 1 and are recorded as crashes under exact TLC classification. Passing
+searches participate in the existing distinct-state comparison.</p>
+<h3 id="companion-files-and-configuration-lines">Companion files and configuration lines<a class="headerlink" href="#companion-files-and-configuration-lines" title="Permanent link">&para;</a></h3>
+<p><code>[generic] files = []</code> lists optional regular files relative to the configuration
+file. <code>init</code> copies them beside the executable, preserves permissions, and rewrites
+their paths. Missing files, directories and destination-name collisions with the
+executable, another companion, or a tool JAR are rejected.</p>
+<p><code>config_lines = []</code> appends literal nonblank single lines to each generated tool
+configuration, including separate metamorphic property runs. These strings do not
+expand placeholders. Neither key changes the four required generic keys.</p>
+<h3 id="prepare-and-run-phases">Prepare and run phases<a class="headerlink" href="#prepare-and-run-phases" title="Permanent link">&para;</a></h3>
+<p>A tool that builds each model before it checks it, and checks on a device that only one
+process should use, such as a GPU, can split an invocation into two phases:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[generic]</span>
+<span class="n">prepare</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"check"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--gpu"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--build-only"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--cache-dir"</span><span class="p">,</span><span class="w"> </span><span class="s2">"{cache}"</span><span class="p">,</span><span class="w"> </span><span class="s2">"{module}"</span><span class="p">,</span><span class="w"> </span><span class="s2">"{config}"</span><span class="p">]</span>
+<span class="n">arguments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"check"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--gpu"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--cache-dir"</span><span class="p">,</span><span class="w"> </span><span class="s2">"{cache}"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--threads"</span><span class="p">,</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"{module}"</span><span class="p">,</span><span class="w"> </span><span class="s2">"{config}"</span><span class="p">]</span>
+<span class="n">run_workers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</code></pre></div>
+<ul>
+<li><strong><code>prepare</code></strong> is the command line of the first phase and takes the placeholders of
+  <code>arguments</code>. It runs in the same <code>{dir}</code> and the same <code>{cache}</code> slot as the run, so the
+  run finds what the prepare built. Prepares run concurrently, one per invocation, as
+  <code>workers</code> and <code>parallelism</code> allow.</li>
+<li><strong>The run</strong> (<code>arguments</code>) follows only if the prepare exits 0. Otherwise the prepare's exit
+  status is the verdict, classified as a run's would be, and the diagnostic reads
+  <code>WarpSpec GPU prepare exited with status 1</code>.</li>
+<li><strong><code>run_workers</code></strong> is the most runs that execute at once. When omitted, runs are not
+  limited. An invocation that waits for a run keeps its slot and its CPU reservation.</li>
+<li><strong>Timeouts.</strong> Each phase gets <code>timeout_sec</code>; the wait for a run has no timeout. A prepare
+  that times out is a crash, <code>WarpSpec GPU prepare timed out after PT5M</code>.</li>
+</ul>
+<p>Without <code>prepare</code>, an invocation is one process, as before.</p>
+<h3 id="cache-directories">Cache directories<a class="headerlink" href="#cache-directories" title="Permanent link">&para;</a></h3>
+<p><code>{cache}</code> names a directory that one invocation uses at a time and that persists between
+invocations and runs: <code>&lt;root&gt;/slot-&lt;k&gt;</code>. Each invocation takes the lowest free slot, so a
+stage uses as many slots as invocations ran at once. The root is <code>[generic] cache_dir</code>,
+relative to the configuration file. When it is omitted, the root is
+<code>$XDG_CACHE_HOME/fuzztla/&lt;name&gt;</code>, or <code>~/.cache/fuzztla/&lt;name&gt;</code>, where <code>&lt;name&gt;</code> is <code>name</code>
+in lowercase with other characters than letters and digits replaced by hyphens, such as
+<code>warpspec</code> and <code>warpspec-gpu</code>. Set <code>cache_dir = ".cache"</code> to keep the cache in the corpus
+instead, at the cost of cold builds for every new corpus. FuzzTLA creates slot
+directories only for arguments that name <code>{cache}</code>, and never deletes them.</p>
+<p>Two runs on one host with the same root share slots. The tool's own locking keeps that
+correct, but those runs then contend for builds again. Give concurrent runs different
+<code>cache_dir</code> values.</p>
 
 
 

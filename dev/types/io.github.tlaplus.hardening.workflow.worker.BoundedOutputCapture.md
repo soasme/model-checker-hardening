@@ -1,6 +1,6 @@
 # `BoundedOutputCapture`
 
-`io.github.tlaplus.hardening.workflow.worker` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/1397e7b533b2a521ed26d8d6ad957519716682dc/src/main/java/io/github/tlaplus/hardening/workflow/worker/BoundedOutputCapture.java#L9) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.worker` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/c0b8b53354ef50cf088839e6829a424451845e76/src/main/java/io/github/tlaplus/hardening/workflow/worker/BoundedOutputCapture.java#L9) · module [workflow](../modules/workflow.md)
 
 Continuously drains a process stream while retaining only a bounded prefix.
 
